@@ -1,7 +1,7 @@
 namespace ipc_handoff;
 
 import std;
-import .internal.core;
+import .internal.ipc_handoff_core;
 
 struct ListenerState {
     owner_pid:         i64  = 100,
@@ -25,7 +25,7 @@ fn handoff_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn transfer_listener(h: ListenerState&, new_pid: i64) -> HandoffResult {
-    if !core::pid_and_fd_ok(new_pid, h.listener_fd) {
+    if !ipc_handoff_core::pid_and_fd_ok(new_pid, h.listener_fd) {
         return HandoffResult { ok: false, rc: 1, .. };
     }
     if h.owner_pid == new_pid || !h.ready_for_handoff {

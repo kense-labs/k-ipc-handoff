@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_handoff_core;
 
 import std;
 
