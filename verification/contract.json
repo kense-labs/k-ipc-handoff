@@ -1,0 +1,8 @@
+{
+  "scope": "服务零停机接管协议，将监听套接字句柄从旧主进程安全移交至新进程并递增接管纪元，禁止自移交或重复接管。",
+  "domain": "当前持有者 PID、目标 PID、监听 fd 与接管锁状态共 36 组监听接管校验。",
+  "mutant": [
+    "    if h.owner_pid == new_pid || !h.ready_for_handoff {",
+    "    if h.owner_pid == new_pid {"
+  ]
+}
