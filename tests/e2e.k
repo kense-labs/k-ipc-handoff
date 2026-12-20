@@ -9,5 +9,7 @@ fn main() {
     let dup = ipc_handoff::transfer_listener(st, 300);
     assert(!dup.ok && dup.rc == 2);
     assert(ipc_handoff::handoff_diagnostic(dup.rc) == "listener not ready for handoff or target equals current owner");
+    let e1 = ipc_handoff::transfer_listener(st, 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
