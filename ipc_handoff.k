@@ -18,13 +18,13 @@ struct HandoffResult {
     epoch:     i64  = 0,
 }
 
-fn handoff_diagnostic(rc: i64) -> const u8[:] {
+inline fn handoff_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid target pid or listener descriptor"; }
     return "listener not ready for handoff or target equals current owner";
 }
 
-fn transfer_listener(h: ListenerState&, new_pid: i64) -> HandoffResult {
+inline fn transfer_listener(h: ListenerState&, new_pid: i64) -> HandoffResult {
     if !ipc_handoff_core::pid_and_fd_ok(new_pid, h.listener_fd) {
         return HandoffResult { ok: false, rc: 1, .. };
     }
